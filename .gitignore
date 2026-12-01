@@ -22,3 +22,16 @@ results/logs/*
 
 # Dataset backups
 backups/
+
+data/raw/SisFall
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Processed datasets
+*.npy
+
+# Dataset backups
+backups/
