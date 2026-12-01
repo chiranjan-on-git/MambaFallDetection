@@ -17,3 +17,8 @@ results/plots/*
 results/logs/*
 !results/logs/.gitkeep
 .DS_Store
+# Processed datasets
+*.npy
+
+# Dataset backups
+backups/
