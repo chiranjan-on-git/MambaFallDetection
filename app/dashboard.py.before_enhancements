@@ -1,0 +1,54 @@
+from pathlib import Path
+import sys, json
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'src'))
+import numpy as np
+import pandas as pd
+import streamlit as st
+import matplotlib.pyplot as plt
+from falldet.inference import CHANNELS, validate_sensor_frame, predict_window
+
+st.set_page_config(page_title='Fall Detection Research Prototype',layout='wide')
+st.title('Lightweight Real-Time Edge Fall Detection')
+st.caption('Software-only research prototype — prerecorded IMU data; not a medical device. No live wearable or embedded hardware has been tested.')
+st.write('Upload a canonical sensor CSV and run one or both trained classifiers. Model predictions are only available after dataset preparation and training.')
+with st.expander('CSV format and assumptions',expanded=True):
+    st.markdown('Required columns: `acc_x, acc_y, acc_z, gyro_x, gyro_y, gyro_z`. Accelerometer units must be **g**, gyroscope units **degrees/second**, and the sampling rate must match the trained model (default SisFall configuration: 200 Hz). A 2-second model window requires 400 samples. Include an optional `timestamp` or `sample_index` column; it is not fed to the model. Do not relabel units or sampling rate without converting/resampling the signal.')
+    st.markdown('The app does not train models on startup. Train them with the commands in README.md first.')
+ckpt_dir=ROOT/'models/corrected_sensor_baseline/checkpoints'; available=[m for m in ('cnn_lstm','mamba_inspired') if (ckpt_dir/f'{m}_best.pt').exists()]
+if not available: st.warning('No trained checkpoints found. Prepare the dataset and train the CNN-LSTM and/or Mamba-inspired model before running inference.')
+file=st.file_uploader('Upload recorded sensor CSV',type=['csv'])
+if file:
+    try:
+        df=pd.read_csv(file)
+        rate=st.number_input('Sampling rate (Hz)',min_value=1,max_value=5000,value=200)
+        acc_unit=st.selectbox('Accelerometer unit',['g','m/s^2','raw counts'])
+        gyro_unit=st.selectbox('Gyroscope unit',['deg/s','rad/s','raw counts'])
+        if all(c in df.columns for c in CHANNELS):
+            fig,axes=plt.subplots(2,1,figsize=(12,6),sharex=True)
+            for c in CHANNELS[:3]: axes[0].plot(df[c].to_numpy(),label=c)
+            for c in CHANNELS[3:]: axes[1].plot(df[c].to_numpy(),label=c)
+            axes[0].set_title('Accelerometer'); axes[1].set_title('Gyroscope'); axes[1].set_xlabel('Sample'); axes[0].legend(ncol=3); axes[1].legend(ncol=3); fig.tight_layout(); st.pyplot(fig); plt.close(fig)
+        else: st.error(f'Missing canonical channels. Required: {", ".join(CHANNELS)}')
+        selected=st.multiselect('Models to run',available,default=['cnn_lstm'] if 'cnn_lstm' in available else available)
+        if st.button('Run prediction',type='primary'):
+            try:
+                values=validate_sensor_frame(df,rate,200,acc_unit,gyro_unit)
+                results=[]
+                for model_name in selected:
+                    results.append(predict_window(values,model_name,scaler_path=str(ROOT/'models/preprocessing/scaler.json'),sample_rate_hz=rate))
+                if not selected: st.info('Select at least one trained model.')
+                elif results: st.dataframe(pd.DataFrame(results),use_container_width=True)
+            except Exception as e: st.error(str(e))
+    except Exception as e: st.error(f'Could not read CSV: {e}')
+else:
+    st.info('No file uploaded. For software testing, use the synthetic fixture generator described in the README; synthetic examples are not research evidence.')
+metrics_dir=ROOT/'results/corrected_sensor_baseline/metrics'
+metric_files=[metrics_dir/f'{m}_metrics.json' for m in ('cnn_lstm','mamba_inspired') if (metrics_dir/f'{m}_metrics.json').exists()]
+if metric_files:
+    st.subheader('Saved evaluation results (test participants)')
+    for path in metric_files:
+        with st.expander(path.stem): st.json(json.loads(path.read_text()))
+    for name in ('confusion_matrix_cnn_lstm.png','confusion_matrix_mamba_inspired.png','training_curves.png','model_comparison.png'):
+        p=ROOT/'results/corrected_sensor_baseline/plots'/name
+        if p.exists(): st.image(str(p),caption=name)

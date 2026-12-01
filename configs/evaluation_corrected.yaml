@@ -1,0 +1,7 @@
+data_dir: data/processed
+checkpoint_dir: models/corrected_sensor_baseline/checkpoints
+results_dir: results/corrected_sensor_baseline
+batch_size: 64
+benchmark_warmup: 20
+benchmark_repeats: 200
+seed: 42

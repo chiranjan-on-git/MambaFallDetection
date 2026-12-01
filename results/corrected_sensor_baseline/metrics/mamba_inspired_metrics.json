@@ -1,0 +1,86 @@
+{
+  "model_name": "mamba_inspired",
+  "test_windows": 10457,
+  "accuracy": 0.844123553600459,
+  "per_class": {
+    "non_fall": {
+      "precision": 0.9024908010189641,
+      "recall": 0.8714129543591145,
+      "f1": 0.8866796440489433,
+      "support": 7318
+    },
+    "fall": {
+      "precision": 0.7225007372456502,
+      "recall": 0.7805033450143358,
+      "f1": 0.7503828483920367,
+      "support": 3139
+    }
+  },
+  "macro_f1": 0.81853124622049,
+  "weighted_f1": 0.8457658407050558,
+  "fall_sensitivity": 0.7805033450143358,
+  "false_positive_rate": 0.1285870456408855,
+  "confusion_matrix": [
+    [
+      6377,
+      941
+    ],
+    [
+      689,
+      2450
+    ]
+  ],
+  "confusion_matrix_labels": [
+    "non_fall",
+    "fall"
+  ],
+  "classification_report": {
+    "non_fall": {
+      "precision": 0.9024908010189641,
+      "recall": 0.8714129543591145,
+      "f1-score": 0.8866796440489433,
+      "support": 7318.0
+    },
+    "fall": {
+      "precision": 0.7225007372456502,
+      "recall": 0.7805033450143358,
+      "f1-score": 0.7503828483920367,
+      "support": 3139.0
+    },
+    "accuracy": 0.844123553600459,
+    "macro avg": {
+      "precision": 0.8124957691323071,
+      "recall": 0.8259581496867252,
+      "f1-score": 0.81853124622049,
+      "support": 10457.0
+    },
+    "weighted avg": {
+      "precision": 0.8484610783275199,
+      "recall": 0.844123553600459,
+      "f1-score": 0.8457658407050558,
+      "support": 10457.0
+    }
+  },
+  "roc_auc": 0.9070690336535284,
+  "pr_auc_average_precision": 0.8479903150525596,
+  "checkpoint": "models/corrected_sensor_baseline/checkpoints/mamba_inspired_best.pt",
+  "checkpoint_size_mb": 0.090699,
+  "total_parameters": 19634,
+  "trainable_parameters": 19634,
+  "benchmark": {
+    "device": "CPU",
+    "batch_size": 1,
+    "warmup_runs": 20,
+    "timed_repetitions": 200,
+    "latency_ms_median": 2.9954795,
+    "latency_ms_p90": 3.0122167,
+    "latency_ms_p95": 3.0171479,
+    "latency_ms_p99": 3.03117241,
+    "window_duration_seconds": 2.0,
+    "environment": {
+      "platform": "macOS-27.0.1-arm64-arm-64bit",
+      "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "torch": "2.14.1"
+    }
+  }
+}

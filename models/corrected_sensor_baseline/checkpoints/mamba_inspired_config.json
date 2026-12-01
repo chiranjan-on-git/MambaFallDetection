@@ -1,0 +1,19 @@
+{
+  "model_name": "mamba_inspired",
+  "seed": 42,
+  "data_dir": "data/processed",
+  "checkpoint_dir": "models/corrected_sensor_baseline/checkpoints",
+  "results_dir": "results/corrected_sensor_baseline",
+  "window_seconds": 2.0,
+  "channels": 6,
+  "d_model": 48,
+  "d_state": 16,
+  "n_blocks": 2,
+  "dropout": 0.1,
+  "batch_size": 64,
+  "epochs": 30,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "patience": 6,
+  "num_workers": 0
+}

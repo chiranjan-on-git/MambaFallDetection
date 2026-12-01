@@ -1,0 +1,7 @@
+data_dir: data/processed
+checkpoint_dir: models/checkpoints
+results_dir: results
+batch_size: 64
+benchmark_warmup: 20
+benchmark_repeats: 200
+seed: 42

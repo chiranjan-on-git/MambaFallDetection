@@ -1,0 +1,20 @@
+seed: 42
+data_root: data/raw/SisFall
+output_dir: data/processed
+sample_rate_hz: 200
+window_seconds: 2.0
+overlap: 0.5
+
+# SisFall: ADXL345 acceleration xyz + ITG3200 gyroscope xyz
+channel_indices: [0, 1, 2, 3, 4, 5]
+channel_names: [acc_x, acc_y, acc_z, gyro_x, gyro_y, gyro_z]
+
+# Conversion factors calculated using the SisFall README equations
+acc_scale: 0.00390625
+gyro_scale: 0.06103515625
+acc_unit: g
+gyro_unit: deg/s
+
+train_fraction: 0.70
+val_fraction: 0.15
+test_fraction: 0.15

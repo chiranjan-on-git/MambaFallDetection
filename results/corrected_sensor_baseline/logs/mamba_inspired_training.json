@@ -1,0 +1,76 @@
+{
+  "model_name": "mamba_inspired",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.45688457524075227,
+      "val_loss": 0.3709689181081818,
+      "val_accuracy": 0.8391588785046729,
+      "val_macro_f1": 0.8071891424495059
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.34786795412435106,
+      "val_loss": 0.3938502371027079,
+      "val_accuracy": 0.8254205607476636,
+      "val_macro_f1": 0.8037994176609344
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3052323553778258,
+      "val_loss": 0.34606545354853596,
+      "val_accuracy": 0.8479439252336448,
+      "val_macro_f1": 0.8240788142757067
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.27938203555660374,
+      "val_loss": 0.36305865681478755,
+      "val_accuracy": 0.8394392523364486,
+      "val_macro_f1": 0.8152458245833749
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.26165883901382553,
+      "val_loss": 0.40664920271549254,
+      "val_accuracy": 0.822803738317757,
+      "val_macro_f1": 0.8036996565266497
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.25044850882540803,
+      "val_loss": 0.40138219847037926,
+      "val_accuracy": 0.8209345794392523,
+      "val_macro_f1": 0.8026614389062485
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.23932291755714372,
+      "val_loss": 0.4286448053818666,
+      "val_accuracy": 0.8360747663551402,
+      "val_macro_f1": 0.8165592968031442
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.23270070953529423,
+      "val_loss": 0.39304814758914053,
+      "val_accuracy": 0.8452336448598131,
+      "val_macro_f1": 0.8237985621949946
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.22453095869464176,
+      "val_loss": 0.3971823271799405,
+      "val_accuracy": 0.8437383177570094,
+      "val_macro_f1": 0.8250635311242667
+    }
+  ],
+  "elapsed_seconds": 520.9971091747284,
+  "smoke_test": false,
+  "environment": {
+    "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "torch": "2.14.1",
+    "device": "cpu"
+  }
+}
